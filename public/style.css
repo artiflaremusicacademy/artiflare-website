@@ -7,6 +7,14 @@
 
 body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh + 3rem);
+}
+
+main {
+  flex: 1;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
 }
 
 a {
@@ -167,7 +175,7 @@ h2 {
 }
 
 .section {
-  padding-block: 2rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
   border-bottom: 1px solid #d9dde3;
 }
 
@@ -195,8 +203,21 @@ dd:last-child {
 }
 
 .site-footer {
-  padding-block: 1.5rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid #d9dde3;
+  background: #f2f4f7;
   color: #49515d;
+}
+
+.footer-inner,
+.footer-inner address {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+}
+
+.footer-inner address {
+  font-style: normal;
 }
 
 .instructor-grid {
