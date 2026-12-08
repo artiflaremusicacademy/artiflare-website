@@ -312,50 +312,43 @@ dd:last-child {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
-.instructor-list {
-  display: grid;
-  gap: 0.75rem;
+.instructor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-inline-size: 0;
   margin: 1rem 0 0;
   padding: 0;
-  list-style: none;
+  border: 0;
 }
 
-.instructor-profile {
+.instructor-tabs label {
+  margin: 0;
+  padding-inline: clamp(0.65rem, 2vw, 1.15rem);
+}
+
+.instructor-bio {
+  display: none;
+  order: 1;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid #d9dde3;
   border-radius: 0.35rem;
 }
 
-.instructor-profile summary {
-  padding: 0.85rem 1rem;
-  cursor: pointer;
+.instructor-tabs input:checked + label + .instructor-bio {
+  display: grid;
 }
 
-.instructor-profile summary:hover,
-.instructor-profile[open] summary {
-  background: #f2f4f7;
-}
-
-.instructor-profile summary:focus-visible {
-  outline: 2px solid #2256a4;
-  outline-offset: 2px;
-}
-
-.instructor-profile summary strong {
-  margin-inline: 0.35rem 0.6rem;
-}
-
-.instructor-profile summary span {
+.instructor-bio-heading p {
   color: #49515d;
 }
 
-.instructor-bio {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-  border-top: 1px solid #d9dde3;
-}
-
-.instructor-bio-section h2 {
+.instructor-bio-section h3 {
+  margin: 0;
   font-size: 1rem;
 }
 
