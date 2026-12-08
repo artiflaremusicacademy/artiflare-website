@@ -84,6 +84,8 @@ a:focus-visible {
 }
 
 .hero-logo {
+  position: relative;
+  inset-inline-end: 8px;
   display: block;
   width: min(100%, 26rem);
   height: auto;
