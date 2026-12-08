@@ -252,3 +252,62 @@ dd:last-child {
   gap: 1rem;
   padding-block: 1.5rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.instructor-filter {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.instructor-filter legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.instructor-filter input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.instructor-filter label {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.instructor-filter input:checked + label {
+  color: #fff;
+  background: #20242a;
+  border-color: #20242a;
+}
+
+.instructor-filter input:focus-visible + label {
+  outline: 2px solid #2256a4;
+  outline-offset: 3px;
+}
+
+.instructor-panel {
+  display: none;
+}
+
+#filter-vocal:checked ~ .instructor-panel-vocal,
+#filter-instrument:checked ~ .instructor-panel-instrument {
+  display: block;
+}
+
+.contact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
