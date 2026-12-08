@@ -3,15 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>아티플레어 실용음악학원 | 호스팅 테스트</title>
+  <meta name="description" content="아티플레어 실용음악학원의 수업과 상담, 방문 정보를 확인하세요.">
+  <title>아티플레어 실용음악학원</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>아티플레어 실용음악학원</h1>
-    <p>홈페이지 호스팅 연결을 확인하는 테스트 페이지입니다.</p>
-    <p id="script-status">JavaScript 로딩 대기 중</p>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">아티플레어 실용음악학원</a>
+      <nav aria-label="주 메뉴">
+        <ul class="nav-list">
+          <li><a href="#about">학원 소개</a></li>
+          <li><a href="#lessons">수업 안내</a></li>
+          <li><a href="#contact">상담 문의</a></li>
+          <li><a href="#visit">오시는 길</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">아티플레어<br>실용음악학원</h1>
+        <div class="hero-links">
+          <a class="button" href="#lessons">수업 안내</a>
+          <a class="button button-outline" href="#contact">상담 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="about">
+        <h2 id="about">학원 소개</h2>
+        <p>학원의 교육 방향과 수업 공간을 소개할 자리입니다.</p>
+      </section>
+
+      <section class="section" aria-labelledby="lessons">
+        <h2 id="lessons">수업 안내</h2>
+        <p>개설 과목, 수업 방식, 시간표를 안내할 자리입니다.</p>
+      </section>
+
+      <div class="info-grid">
+        <section class="section" aria-labelledby="contact">
+          <h2 id="contact">상담 문의</h2>
+          <dl>
+            <dt>연락처</dt>
+            <dd>안내 예정</dd>
+            <dt>상담 가능 시간</dt>
+            <dd>안내 예정</dd>
+          </dl>
+        </section>
+
+        <section class="section" aria-labelledby="visit">
+          <h2 id="visit">오시는 길</h2>
+          <dl>
+            <dt>학원 주소</dt>
+            <dd>안내 예정</dd>
+            <dt>교통 안내</dt>
+            <dd>안내 예정</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">아티플레어 실용음악학원</div>
+  </footer>
 </body>
 </html>

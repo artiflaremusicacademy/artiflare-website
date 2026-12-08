@@ -1,12 +1,137 @@
-body {
-  margin: 0;
+:root {
+  color-scheme: light;
   color: #20242a;
-  background: #f5f6f8;
-  font: 1rem / 1.6 system-ui, sans-serif;
+  background: #fff;
+  font: 1rem / 1.65 system-ui, sans-serif;
 }
 
-main {
-  max-width: 40rem;
-  margin: 4rem auto;
-  padding: 0 1.25rem;
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid #2256a4;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(68rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.header-inner,
+.nav-list,
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.header-inner {
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.brand {
+  font-weight: 750;
+}
+
+.brand,
+.nav-list a,
+.button {
+  text-decoration: none;
+}
+
+.nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  padding-block: clamp(3rem, 10vw, 7rem);
+  background: #f2f4f7;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+}
+
+.hero-links {
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 1px solid #20242a;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: #20242a;
+}
+
+.button-outline {
+  color: #20242a;
+  background: transparent;
+}
+
+.section {
+  padding-block: 2rem;
+  border-bottom: 1px solid #d9dde3;
+}
+
+.section p,
+.section dl {
+  margin: 0.75rem 0 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  column-gap: 2rem;
+}
+
+dt {
+  font-weight: 650;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+dd:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  color: #49515d;
 }
