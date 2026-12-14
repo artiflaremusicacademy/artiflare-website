@@ -189,40 +189,42 @@ for(const btn of document.querySelectorAll('.clip-choice button')){
  const nav=$('header nav'),desktop=matchMedia('(min-width:1001px)')
  const top=[...nav.children]
  const target=(i,hash)=>top[i].getAttribute('href').split('#')[0]+(hash?'#'+hash:'')
- const items=[
- [['학원 소개',0,'about'],['운영 시간',0,'contact']],
- [['발성 기초',1,'voice'],['취미 보컬',1,'hobby'],['입시 보컬',1,'entrance'],['악기 레슨',1,'instruments'],['미디·작곡',1,'production']],
- [['수업 일정',0,'schedule'],['수강료',0,'tuition'],['입시반',0,'exam-info']],
- [['전체 강사',3,'all'],['보컬',3,'vocal'],['악기·작곡',3,'instrument']],
- [['전체 명단',4,'results'],...['2026','2025','2024','2023'].map(y=>[y+'년',4,'year-'+y])],
- [['시설 소개',0,'studio'],['전체 사진',0,'all-photos']],
- [['레슨 영상',0,'video'],['합격자 영상',0,'auditions'],['합격 인터뷰',0,'interviews-view'],['유튜브', 'https://www.youtube.com/@artiflaremusic']],
- [['정기 콘서트',7]], [['공지사항',8]],
- [['위치 안내',9],['네이버 지도','https://map.naver.com/p/entry/place/2069511696']],
- [['상담 안내',0,'contact'],['네이버 예약','https://map.naver.com/p/entry/place/2069511696'],['카카오톡','https://pf.kakao.com/_hVxjGX'],['전화 상담','tel:01044740415']]
+ // 최상위 메뉴를 6개로 묶는다: 학원소개 / 수업 / 강사소개 / 합격자 명단 / 아티플레어 소식 / 상담문의
+ const menus=[
+  {label:'학원소개',page:0,items:[['학원 소개',0,'about'],['운영 시간',0,'contact'],['시설 소개',0,'studio'],['전체 사진',0,'all-photos'],['위치 안내',9],['네이버 지도','https://map.naver.com/p/entry/place/2069511696']]},
+  {label:'수업',page:1,items:[['발성 기초',1,'voice'],['취미 보컬',1,'hobby'],['입시 보컬',1,'entrance'],['악기 레슨',1,'instruments'],['미디·작곡',1,'production'],['수업 일정',0,'schedule'],['수강료',0,'tuition'],['입시반',0,'exam-info']]},
+  {label:'강사소개',page:3,items:[['전체 강사',3,'all'],['보컬',3,'vocal'],['악기·작곡',3,'instrument']]},
+  {label:'합격자 명단',page:4,items:[['전체 명단',4,'results'],...['2026','2025','2024','2023','2022'].map(y=>[y+'년',4,'year-'+y])]},
+  {label:'아티플레어 소식',page:8,items:[['공지사항',8],['정기 콘서트',7],['레슨 영상',0,'video'],['합격자 영상',0,'auditions'],['합격 인터뷰',0,'interviews-view'],['유튜브','https://www.youtube.com/@artiflaremusic']]},
+  {label:'상담문의',page:10,cta:true,items:[['상담 안내',0,'contact'],['네이버 예약','https://map.naver.com/p/entry/place/2069511696'],['카카오톡','https://pf.kakao.com/_hVxjGX'],['전화 상담','tel:01044740415']]}
  ]
- const groups=top.map((a,i)=>{
-  const group=document.createElement('div'),btn=document.createElement('button'),links=document.createElement('div')
-  group.className='nav-group'
+ const currentGroup=[0,1,1,2,3,0,4,4,4,0,5]
+ const currentIndex=top.findIndex(a=>a.getAttribute('aria-current')==='page')
+ const groups=menus.map((menu,i)=>{
+  const group=document.createElement('div'),btn=document.createElement('button'),links=document.createElement('div'),a=document.createElement('a')
+  group.className='nav-group'+(menu.cta?' nav-cta':'')
   links.className='sub-links'
   links.id='submenu-'+i
+  a.textContent=menu.label
+  a.href=top[menu.page].getAttribute('href')
+  if(currentIndex>=0&&currentGroup[currentIndex]===i)a.setAttribute('aria-current','page')
   btn.className='sub-toggle'
-  btn.setAttribute('aria-label',a.textContent+' 하위 메뉴')
+  btn.setAttribute('aria-label',menu.label+' 하위 메뉴')
   btn.setAttribute('aria-controls',links.id)
   btn.setAttribute('aria-expanded','false')
   btn.textContent='⌄'
-  for(const [name,page,hash] of items[i]){
+  for(const [name,page,hash] of menu.items){
    const sub=document.createElement('a')
    sub.textContent=name
    sub.href=typeof page==='number'?target(page,hash):page
    if(typeof page==='string'&&page.startsWith('https')){sub.target='_blank';sub.rel='noopener'}
    links.append(sub)
   }
-  a.replaceWith(group)
   group.append(a,btn,links)
   btn.onclick=()=>{const open=!group.classList.contains('expanded');collapse();group.classList.toggle('expanded',open);btn.setAttribute('aria-expanded',open)}
   return group
  })
+ nav.replaceChildren(...groups)
  function collapse(){
   nav.classList.remove('revealed')
   for(const g of groups){g.classList.remove('expanded');g.querySelector('button').setAttribute('aria-expanded','false')}
@@ -266,4 +268,5 @@ for(const btn of document.querySelectorAll('.clip-choice button')){
  window.addEventListener('hashchange',route)
  route()
 })()
+
 
