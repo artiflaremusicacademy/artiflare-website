@@ -728,3 +728,10 @@ main:has(>#concert:only-child) #concert{min-height:calc(100dvh - 80px)}
 @media(max-width:1000px){
  .nav-cta>a{color:#ff686b}
 }
+
+/* 합격자 명단 표 열 너비 통일 */
+.results table{table-layout:fixed;width:100%}
+.results .col-year{width:14%}
+.results .col-school{width:42%}
+.results .col-major{width:24%}
+.results .col-result{width:20%}
