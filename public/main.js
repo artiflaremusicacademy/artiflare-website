@@ -46,19 +46,24 @@ openEnrollment()
 window.addEventListener('hashchange',openEnrollment)
 document.querySelector('nav a[href="#enrollment"]')?.addEventListener('click',()=>$('#enrollment').open=true)
 // A stack of elliptical contours forms the sound wave behind the media caption.
-function draw(){
+// The wave slowly flows and breathes; slide changes morph into the next shape.
+let wavePhase=0
+function draw(time=0){
  const c=$('canvas'),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(!w||!h)return
  c.width=w*d;c.height=h*d
  g.scale(d,d)
  g.globalCompositeOperation='lighter'
  const gradient=g.createLinearGradient(0,0,w,0)
  ;[[0,'#000000'],[.15,'#300002'],[.38,'#ad0106'],[.55,'#fa0c12'],[.72,'#ff2515'],[.90,'#d70912'],[1,'#840309']].forEach(([pos,color])=>gradient.addColorStop(pos,color))
  g.strokeStyle=gradient
+ wavePhase+=(slide*.9-wavePhase)*.045
+ const flow=time*.00022,breathe=1+.07*Math.sin(time*.0006)
  for(let i=0;i<340;i++){
-  const t=i/339,a=t*7.6-2.9+slide*.9
+  const t=i/339,a=t*7.6-2.9+wavePhase+flow
   const amp=Math.sin(t*Math.PI*.86)**1.3
-  const x=t*w*1.13,y=h*(.51+amp*.19*Math.sin(a*1.45))
-  const r=h*(.005+amp*(.25+.12*Math.cos(a*1.6)))
+  const x=t*w*1.13,y=h*(.51+amp*.19*breathe*Math.sin(a*1.45))
+  const r=h*(.005+amp*(.25+.12*Math.cos(a*1.6)))*breathe
   g.beginPath()
   g.ellipse(x,y,r*.49,r,.88*Math.sin(a+.4),0,Math.PI*2)
   g.lineWidth=.85+amp*.5
@@ -66,7 +71,18 @@ function draw(){
   g.stroke()
  }
 }
-if($('canvas')){new ResizeObserver(draw).observe($('canvas'));draw()}
+if($('canvas')){
+ const c=$('canvas'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let visible=true,raf=0
+ const loop=time=>{draw(time);raf=requestAnimationFrame(loop)}
+ const start=()=>{if(!raf&&visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(loop)}
+ const stop=()=>{cancelAnimationFrame(raf);raf=0}
+ new ResizeObserver(()=>{draw(performance.now());start()}).observe(c)
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?start():stop()}).observe(c)
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start())
+ reduced.addEventListener('change',()=>{stop();draw(performance.now());start()})
+ draw();start()
+}
 
 
 const player=$('#lesson-player')
