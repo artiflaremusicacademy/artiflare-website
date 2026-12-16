@@ -735,3 +735,26 @@ main:has(>#concert:only-child) #concert{min-height:calc(100dvh - 80px)}
 .results .col-school{width:42%}
 .results .col-major{width:24%}
 .results .col-result{width:20%}
+
+/* 디자인 토큰 다듬기 (Open Props · shadcn/ui · Spotify DESIGN.md 참고, 색상 대비는 chroma.js 검증) */
+:root{
+ --ease-out:cubic-bezier(.25,0,.3,1);
+ --shadow-card:0 3px 5px -2px hsl(220 20% 15%/.08),0 7px 14px -5px hsl(220 20% 15%/.12);
+ --shadow-lift:0 8px 24px hsl(220 20% 10%/.28);
+ --ring:0 0 0 3px hsl(358 87% 47%/.35);
+}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+::selection{background:#db141b;color:#fff}
+:focus-visible{outline:2px solid #db141b;outline-offset:2px;border-radius:4px}
+.pill,.nav-cta>a{transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out),background .18s}
+.pill:hover,.nav-cta>a:hover{transform:translateY(-1px);box-shadow:var(--shadow-lift)}
+.pill:active,.nav-cta>a:active{transform:translateY(0) scale(.98)}
+.program-grid a,.features a{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.program-grid a:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.results tbody tr{transition:background .15s}
+.results tbody tr:hover{background:#f7f8fa}
+.notice-list details{transition:background .15s}
+.notice-list details:hover{background:#f7f8fa}
+a{text-underline-offset:3px}
+img{max-width:100%}
