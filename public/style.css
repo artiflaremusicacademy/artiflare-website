@@ -750,7 +750,8 @@ html{scroll-behavior:smooth}
 .pill,.nav-cta>a{transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out),background .18s}
 .pill:hover,.nav-cta>a:hover{transform:translateY(-1px);box-shadow:var(--shadow-lift)}
 .pill:active,.nav-cta>a:active{transform:translateY(0) scale(.98)}
-.program-grid a,.features a{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.program-grid a{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.features a{transition:flex-grow .45s cubic-bezier(.22,1,.36,1)}
 .program-grid a:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
 .results tbody tr{transition:background .15s}
 .results tbody tr:hover{background:#f7f8fa}
